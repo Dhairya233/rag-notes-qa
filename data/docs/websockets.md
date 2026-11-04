@@ -1,0 +1,3 @@
+# HTTP versus WebSockets
+
+HTTP follows a request and response pattern: the client asks, the server answers, and the server cannot start a conversation by itself. For live updates such as chat, early websites polled the server repeatedly, which wastes bandwidth. A WebSocket starts as an HTTP request with an upgrade header, and after the server agrees the connection stays open and either side can send messages at any time. This gives low latency two-way communication over a single TCP connection. WebSockets suit chat, live dashboards and multiplayer games. Server-sent events are a simpler option when only the server needs to push data. A downside of long-lived connections is that the server must keep state for every open client, which affects how the system scales.

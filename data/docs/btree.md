@@ -1,0 +1,3 @@
+# B-trees and database indexes
+
+A B-tree is a balanced search tree where each node holds many keys, so the tree stays very shallow. Databases use it because reading one node from disk is expensive, and a wide node means only three or four disk reads can find a row among millions. All leaves are at the same depth, and inserts keep the tree balanced by splitting full nodes. An index in a relational database is usually a B-tree on one or more columns. A query that filters on an indexed column can jump straight to matching rows instead of scanning the whole table. The cost is extra storage and slower writes, because every insert or update must also change the index. An index on a column with few distinct values, like a yes or no flag, helps very little.

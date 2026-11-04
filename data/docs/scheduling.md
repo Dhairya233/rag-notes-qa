@@ -1,0 +1,3 @@
+# CPU scheduling
+
+The operating system scheduler decides which ready process gets the CPU next. First-come first-served is simple but one long job can make short jobs wait behind it, called the convoy effect. Shortest job first minimises average waiting time but needs to know burst lengths in advance and can starve long jobs. Round robin gives each process a small time quantum and then moves it to the back of the queue, which gives good response time for interactive programs. If the quantum is too large it behaves like first-come first-served, and if it is too small the cost of context switches dominates. Priority scheduling runs the most important process first, and aging, which slowly raises the priority of waiting processes, prevents starvation.

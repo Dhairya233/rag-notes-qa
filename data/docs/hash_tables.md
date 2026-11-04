@@ -1,0 +1,3 @@
+# Hash tables
+
+A hash table stores key-value pairs and finds a key in constant time on average. A hash function turns the key into a number, and that number modulo the table size picks a bucket. Two different keys can land in the same bucket, which is called a collision. Chaining solves it by keeping a linked list in each bucket. Open addressing solves it by probing for the next free slot. The load factor is the number of items divided by the number of buckets. When it grows too high, performance drops, so the table resizes and rehashes every key into a larger array. In the worst case, when many keys collide, a lookup degrades to linear time. Good hash functions spread keys evenly.

@@ -1,0 +1,3 @@
+# DNS
+
+The Domain Name System translates names such as example.com into IP addresses. It is a distributed, hierarchical database. A recursive resolver, usually run by an internet provider, does the work for the client. It asks a root server, which points to the top-level domain servers for .com, which point to the authoritative name server for the domain, which finally gives the answer. Each record has a time-to-live value that says how long caches may keep it, which is why a changed record can take hours to reach everyone. Common record types are A for an IPv4 address, AAAA for IPv6, CNAME for an alias, MX for mail servers and TXT for free text such as verification tokens. DNS mostly uses UDP on port 53 because queries and answers are small.

@@ -1,0 +1,3 @@
+# Virtual memory
+
+Virtual memory gives each process its own private address space, larger than physical RAM. The memory management unit translates virtual addresses to physical ones using page tables, with memory divided into fixed-size pages. A translation lookaside buffer caches recent translations so most accesses avoid walking the page table. When a program touches a page that is not in RAM, the hardware raises a page fault and the operating system loads the page from disk. If memory is full, a replacement policy such as least recently used picks a page to evict. When a system spends more time swapping pages than running programs, this is called thrashing. Virtual memory also provides isolation between processes and lets them share read-only code.

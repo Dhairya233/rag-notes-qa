@@ -1,0 +1,36 @@
+[project]
+name = "ragkit"
+version = "1.0.0"
+description = "A small retrieval-augmented generation (RAG) pipeline built from scratch: BM25, vector search, hybrid ranking, grounded answers with citations."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.40"]                       # final answers from an LLM instead of extraction
+embeddings = ["sentence-transformers>=3"]       # real semantic embeddings instead of the hashing embedder
+
+[tool.setuptools]
+packages = ["ragkit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["ragkit"]
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+exclude_lines = ["pragma: no cover", "if __name__ == .__main__.:"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "BLE", "SIM"]
+ignore = ["SIM905"]   # the stopword list reads better as one string
+per-file-ignores = { "scripts/*" = ["E501"] }
