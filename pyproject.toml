@@ -5,7 +5,7 @@ description = "A small retrieval-augmented generation (RAG) pipeline built from 
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-dependencies = ["numpy>=1.26"]
+dependencies = ["numpy>=2.2.6"]
 
 [project.optional-dependencies]
 llm = ["anthropic>=0.40"]                       # final answers from an LLM instead of extraction
