@@ -9,7 +9,7 @@ dependencies = ["numpy>=1.26"]
 
 [project.optional-dependencies]
 llm = ["anthropic>=0.40"]                       # final answers from an LLM instead of extraction
-embeddings = ["sentence-transformers>=3"]       # real semantic embeddings instead of the hashing embedder
+embeddings = ["sentence-transformers>=6.3.0"]       # real semantic embeddings instead of the hashing embedder
 
 [tool.setuptools]
 packages = ["ragkit"]
