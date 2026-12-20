@@ -112,7 +112,7 @@ The notes are untrusted input: anyone who can edit a note (or a web page that wa
 | A confident answer to an out-of-scope question | Refusal when nothing matches, in every retrieval mode | `test_out_of_scope_question_is_refused`, `test_vector_mode_also_refuses_out_of_scope_questions` |
 | Leaking secrets | The API key is only read from the environment by the SDK; the code never prints or stores it | by design |
 | Malformed input (bad folder, non-UTF-8 file, broken question set) | Clear `error:` messages and exit code 1 instead of tracebacks or silent empty answers | `test_cli_reports_errors_instead_of_tracebacks` and the loader tests |
-| Vulnerable dependencies and insecure code | `pip-audit`, `bandit` and CodeQL run in CI; Dependabot keeps dependencies current | [CI workflow](.github/workflows/ci.yml) |
+| Vulnerable dependencies and insecure code | `pip-audit`, `bandit` and CodeQL run in CI | [CI workflow](.github/workflows/ci.yml) |
 
 **Be realistic.** Escaping and a firm system prompt make injection much harder; they cannot make it impossible, because an LLM decides in the end what to follow. Treat the output as untrusted too, and do not give a RAG system that reads untrusted notes the power to take actions.
 
